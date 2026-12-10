@@ -1,0 +1,201 @@
+import { Persona, Course, SalesTool, PricingPlan, TaskItem } from '../types';
+
+export const PERSONAS: Persona[] = [
+  {
+    id: 'sara',
+    name: 'سارا رضایی',
+    title: 'کارمند و کارآفرین تازه‌کار',
+    level: 'مبتدی (سطح ۱)',
+    goal: 'راه‌اندازی بیزینس شخصی و اولین فروش موفق',
+    challenge: 'عدم مهارت فروش و ترس از نه شنیدن',
+    avatar: '/__l5e/assets-v1/459d47c5-f16d-4fab-a010-5ab0d6e5f8eb/prototype-education.jpg',
+    recommendedPlanId: 'bronze',
+    progress: 35,
+  },
+  {
+    id: 'arash',
+    name: 'آرش کیوانی',
+    title: 'صاحب کسب‌وکار کوچک',
+    level: 'متوسط (سطح ۲)',
+    goal: 'افزایش فروش ۳ برابری و جذب مشتریان وفادار',
+    challenge: 'ثابت ماندن درآمد ماهانه و تبلیغات بی‌نتیجه',
+    avatar: '/__l5e/assets-v1/223c68d9-64db-4c3c-a572-34b853d2ec54/prototype-commerce.jpg',
+    recommendedPlanId: 'silver',
+    progress: 68,
+  },
+  {
+    id: 'kamran',
+    name: 'کامران ناصری',
+    title: 'مدیر ارشد فروش و مارکتینگ',
+    level: 'پیشرفته (سطح ۳)',
+    goal: 'ساختاردهی تیم فروش و اسکیل‌آپ سازمان',
+    challenge: 'نبود سیستم ارزیابی عملکرد و قیف فروش یکپارچه',
+    avatar: '/__l5e/assets-v1/459d47c5-f16d-4fab-a010-5ab0d6e5f8eb/prototype-education.jpg',
+    recommendedPlanId: 'gold',
+    progress: 90,
+  },
+];
+
+export const COURSES: Course[] = [
+  {
+    id: 'c1',
+    title: 'هنر فروش تلفنی و غلبه بر مقاومت اولیه',
+    durationMinutes: 12,
+    instructor: 'دکتر محمدرضا مهدوی',
+    category: 'فروش مستقیم',
+    description: 'چگونه در ۳۰ ثانیه اول تماس تلفنی اعتماد جلب کنیم و مشتری را پشت خط نگه داریم.',
+    completed: true,
+  },
+  {
+    id: 'c2',
+    title: 'روانشناسی خریدار و تکنیک‌های بستن معامله',
+    durationMinutes: 14,
+    instructor: 'سارا احمدی',
+    category: 'مارکتینگ',
+    description: 'شناخت تیپ‌های شخصیتی مشتریان و متقاعدسازی بر اساس نیازهای پنهان.',
+    completed: true,
+  },
+  {
+    id: 'c3',
+    title: 'فرمول قیمت‌گذاری و ارزش‌آفرینی در بازار رقابتی',
+    durationMinutes: 10,
+    instructor: 'کامران ناصری',
+    category: 'استراتژی',
+    description: 'چگونه قیمت بالا را به مشتری توجیه کنیم بدون اینکه تخفیف بدهیم.',
+    completed: false,
+  },
+  {
+    id: 'c4',
+    title: 'طراحی قیف فروش مدرن برای کسب‌وکارهای اینستاگرام و وب',
+    durationMinutes: 15,
+    instructor: 'آرش کیوانی',
+    category: 'دیجیتال مارکتینگ',
+    description: 'از جذب لید سرد تا تبدیل آن به خریدار دائمی در ۵ مرحله ساده.',
+    completed: false,
+  },
+  {
+    id: 'c5',
+    title: 'مدیریت اعتراضات مشتری (گران است، فکر کنم خبر می‌دهم)',
+    durationMinutes: 9,
+    instructor: 'دکتر محمدرضا مهدوی',
+    category: 'مهارت‌های نرم',
+    description: 'پاسخ‌های طلایی و استاندارد به رایج‌ترین بهانه‌های خرید.',
+    completed: false,
+  },
+];
+
+export const SALES_TOOLS: SalesTool[] = [
+  {
+    id: 't1',
+    title: 'اسکریپت تماس تلفنی سرد (Cold Call)',
+    type: 'script',
+    description: 'متن استاندارد ۴ مرحله‌ای برای معرفی محصول و رزرو جلسه مشاوره بدون ایجاد حس مزاحمت.',
+    content: `مرحله ۱: سلام، [نام مشتری] عزیز، من [نام شما] هستم از مینی فروشنده.\nمرحله ۲: تماس من کوتاهه؛ ما به کسب‌وکارهای مشابه شما کمک کردیم نرخ تبدیل مشتری رو تا ۴۰٪ افزایش بدن.\nمرحله ۳: آیا در حال حاضر روی افزایش فروش این فصل تمرکز دارید؟\nمرحله ۴: عالیه، بیایید یک وقت ۵ دقیقه‌ای برای سه‌شنبه تنظیم کنیم تا نقشه راه رو نشونتون بدم.`,
+    downloadsCount: 1420,
+  },
+  {
+    id: 't2',
+    title: 'بوم استراتژی قیف فروش (Sales Funnel Canvas)',
+    type: 'canvas',
+    description: 'فریم‌ورک بصری برای طراحی مسیر حرکت مخاطب از آشنایی تا خرید قطعی.',
+    content: 'بخش‌های اصلی بوم: ۱. ترافیک و جذب | ۲. لندینگ و جذب لید | ۳. پرورش و اعتمادسازی | ۴. پیشنهاد ویژه و کلید خرید | ۵. خدمات پس از فروش و ارجاع.',
+    downloadsCount: 980,
+  },
+  {
+    id: 't3',
+    title: 'ماشین‌حساب محاسبه ROI و پیش‌بینی فروش ماهانه',
+    type: 'calculator',
+    description: 'فایل محاسبه‌گر اکسل برای تخمین دقیق بودجه تبلیغات، لید مورد نیاز و سود خالص.',
+    content: 'ورودی‌ها: بازدید روزانه، نرخ تبدیل صفحه، قیمت محصول، هزینه هر لید. خروجی اتوماتیک: سود خالص پیش‌بینی شده.',
+    downloadsCount: 2310,
+  },
+  {
+    id: 't4',
+    title: 'چک‌لیست پیگیری مشتریان دوددل (Follow-up Check)',
+    type: 'template',
+    description: 'پیام‌های واتساپ و ایمیل استاندارد برای پیگیری بدون اصرار و پیله کردن.',
+    content: 'پیام ۱ (۲۴ ساعت بعد): سلام، ویس آموزشی درباره دغدغه‌تون رو فرستادم، وقت کردید گوش بدید؟\nپیام ۲ (۳ روز بعد): سلام، ظرفیت تخفیف ویژه پکیج امروز تکمیل میشه، خواستیم جا نمونید.',
+    downloadsCount: 850,
+  },
+];
+
+export const PRICING_PLANS: PricingPlan[] = [
+  {
+    id: 'bronze',
+    name: 'پلن برنزی (ویژه استارت)',
+    priceToman: '2,500,000',
+    priceDisplay: '۲,۵۰۰,۰۰۰ تومان / سالانه',
+    targetPersonaId: 'sara',
+    features: [
+      'دسترسی به تمام دوره‌های زیر ۱۵ دقیقه',
+      'اسکریپت‌های آماده فروش تلفنی',
+      'آزمون تعیین سطح و نقشه راه شخصی',
+      'پشتیبانی در انجمن مینی فروشنده',
+    ],
+  },
+  {
+    id: 'silver',
+    name: 'پلن نقره‌ای (رشد کسب‌وکار)',
+    priceToman: '5,000,000',
+    priceDisplay: '۵,۰۰۰,۰۰۰ تومان / سالانه',
+    targetPersonaId: 'arash',
+    popular: true,
+    features: [
+      'تمام امکانات پلن برنزی',
+      'جعبه‌ابزار کامل شامل بوم و ماشین‌حساب ROI',
+      '۳ جلسه مشاوره گروهی ماهانه با اساتید',
+      'سیستم مدیریت تسک‌های فروش روزانه',
+    ],
+  },
+  {
+    id: 'gold',
+    name: 'پلن طلایی (اسکیل‌آپ سازمانی)',
+    priceToman: '12,000,000',
+    priceDisplay: '۱۲,۰۰۰,۰۰۰ تومان / سالانه',
+    targetPersonaId: 'kamran',
+    features: [
+      'تمام امکانات پلن نقره‌ای',
+      'دسترسی اختصاصی برای ۳ نفر از اعضای تیم',
+      'جلسه مشاوره اختصاصی ۱ به ۱ ماهانه',
+      'سیستم ارزیابی و امتیازدهی لید پیشرفته',
+    ],
+  },
+];
+
+export const INITIAL_TASKS: TaskItem[] = [
+  {
+    id: 'tsk-1',
+    title: 'تکمیل آزمون تعیین سطح و مشخص کردن نقطه ضعف',
+    status: 'completed',
+    dueDate: 'امروز',
+    assignedPersona: 'sara',
+  },
+  {
+    id: 'tsk-2',
+    title: 'مشاهده دوره فروش تلفنی و تمرین اسکریپت سرد',
+    status: 'in_progress',
+    dueDate: 'فردا',
+    assignedPersona: 'sara',
+  },
+  {
+    id: 'tsk-3',
+    title: 'طراحی بوم قیف فروش برای محصول پرفروش',
+    status: 'completed',
+    dueDate: 'دیروز',
+    assignedPersona: 'arash',
+  },
+  {
+    id: 'tsk-4',
+    title: 'محاسبه ماشین‌حساب ROI و تعیین هدف درآمدی ماه',
+    status: 'in_progress',
+    dueDate: '۳ روز دیگر',
+    assignedPersona: 'arash',
+  },
+  {
+    id: 'tsk-5',
+    title: 'برگزاری جلسه هفتگی هم‌اندیشی با تیم فروش',
+    status: 'pending',
+    dueDate: 'این هفته',
+    assignedPersona: 'kamran',
+  },
+];
