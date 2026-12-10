@@ -53,30 +53,30 @@ function Navbar({ currentTab, setCurrentTab, activePersona = {}, setActivePerson
   ];
 
   return (
-    <header className="sticky top-0 z-40 bg-[#1E293B] text-white shadow-md border-b border-[#1E293B]/40">
+    <header className="sticky top-0 z-40 bg-[#05102D] text-white shadow-md border-b border-[#05102D]/40">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6">
         
         {/* Brand & Logo */}
         <div className="flex items-center gap-3">
           <div 
             onClick={() => setCurrentTab?.('landing')}
-            className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl bg-[#0EA5E9] text-[#1E293B] shadow-lg transition hover:scale-105"
+            className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl bg-[#CDB178] text-[#05102D] shadow-lg transition hover:scale-105"
           >
             <BookOpen className="h-5 w-5" />
           </div>
           <div>
             <span 
               onClick={() => setCurrentTab?.('landing')}
-              className="cursor-pointer font-bold text-lg text-white tracking-tight hover:text-[#0EA5E9]"
+              className="cursor-pointer font-bold text-lg text-white tracking-tight hover:text-[#CDB178]"
             >
               مینی فروشنده
             </span>
-            <span className="block text-[11px] text-[#F1F5F9]/80">آموزش مهارتی فروش و مارکتینگ</span>
+            <span className="block text-[11px] text-[#FFF7E3]/80">آموزش مهارتی فروش و مارکتینگ</span>
           </div>
         </div>
 
         {/* Navigation Links */}
-        <nav className="hidden md:flex items-center gap-1 bg-[#1E293B]/80 p-1 rounded-xl border border-[#1E293B]/50">
+        <nav className="hidden md:flex items-center gap-1 bg-[#05102D]/80 p-1 rounded-xl border border-[#05102D]/50">
           {navItems.map((item) => {
             const Icon = item.icon;
             const isActive = currentTab === item.id;
@@ -86,8 +86,8 @@ function Navbar({ currentTab, setCurrentTab, activePersona = {}, setActivePerson
                 onClick={() => setCurrentTab?.(item.id)}
                 className={`flex items-center gap-2 rounded-lg px-3 py-2 text-xs font-medium transition ${
                   isActive 
-                    ? 'bg-[#0EA5E9] text-[#1E293B] shadow' 
-                    : 'text-[#F1F5F9]/80 hover:bg-[#1E293B]/40 hover:text-white'
+                    ? 'bg-[#CDB178] text-[#05102D] shadow' 
+                    : 'text-[#FFF7E3]/80 hover:bg-[#05102D]/40 hover:text-white'
                 }`}
               >
                 <Icon className="h-4 w-4" />
@@ -101,7 +101,7 @@ function Navbar({ currentTab, setCurrentTab, activePersona = {}, setActivePerson
         <div className="flex items-center gap-3">
           <button
             onClick={() => setCurrentTab('landing')}
-            className="flex items-center gap-2 rounded-xl bg-[#0EA5E9] hover:bg-[#0EA5E9]/90 px-4 py-2.5 text-xs font-bold text-[#1E293B] shadow-md transition"
+            className="flex items-center gap-2 rounded-xl bg-[#CDB178] hover:bg-[#CDB178]/90 px-4 py-2.5 text-xs font-bold text-[#05102D] shadow-md transition"
           >
             <Sparkles className="h-4 w-4" />
             <span>ورود / ثبت‌نام</span>
@@ -117,7 +117,7 @@ function Navbar({ currentTab, setCurrentTab, activePersona = {}, setActivePerson
       </div>
 
       {/* Mobile Subheader Navigation */}
-      <div className="flex md:hidden overflow-x-auto bg-[#1E293B] px-2 py-1.5 border-t border-[#1E293B]/30 gap-1 no-scrollbar">
+      <div className="flex md:hidden overflow-x-auto bg-[#05102D] px-2 py-1.5 border-t border-[#05102D]/30 gap-1 no-scrollbar">
         {navItems.map((item) => {
           const Icon = item.icon;
           const isActive = currentTab === item.id;
@@ -127,8 +127,8 @@ function Navbar({ currentTab, setCurrentTab, activePersona = {}, setActivePerson
               onClick={() => setCurrentTab?.(item.id)}
               className={`flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition ${
                 isActive 
-                  ? 'bg-[#0EA5E9] text-[#1E293B]' 
-                  : 'text-[#F1F5F9]/80 hover:bg-[#1E293B]/40 hover:text-white'
+                  ? 'bg-[#CDB178] text-[#05102D]' 
+                  : 'text-[#FFF7E3]/80 hover:bg-[#05102D]/40 hover:text-white'
               }`}
             >
               <Icon className="h-3.5 w-3.5" />
@@ -163,19 +163,19 @@ function ThreePanelInbox({ activePersona = {} }: { activePersona: Persona }) {
   };
 
   return (
-    <div className="min-h-screen bg-[#F1F5F9] pb-12 pt-6" dir="rtl">
+    <div className="min-h-screen bg-[#FFF7E3] pb-12 pt-6" dir="rtl">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         
         {toastMessage && (
-          <div className="mb-4 rounded-xl bg-[#1E293B] p-3 text-sm text-white shadow-lg flex items-center justify-between border-r-4 border-[#0EA5E9]">
+          <div className="mb-4 rounded-xl bg-[#05102D] p-3 text-sm text-white shadow-lg flex items-center justify-between border-r-4 border-[#CDB178]">
             <span>{toastMessage}</span>
-            <CheckCircle2 className="h-5 w-5 text-[#0EA5E9]" />
+            <CheckCircle2 className="h-5 w-5 text-[#CDB178]" />
           </div>
         )}
 
         <div className="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-black text-[#1E293B]">صندوق سه پنلی آموزش و مهارت‌آموزی</h1>
+            <h1 className="text-2xl font-black text-[#05102D]">صندوق سه پنلی آموزش و مهارت‌آموزی</h1>
             <p className="text-sm text-neutral-600">مدیریت صف یادگیری زیر ۱۵ دقیقه و بررسی وضعیت مشتری و پروفایل پرسونا</p>
           </div>
           <div className="flex gap-2 overflow-x-auto pb-1 no-scrollbar">
@@ -185,7 +185,7 @@ function ThreePanelInbox({ activePersona = {} }: { activePersona: Persona }) {
                 onClick={() => setFilterCategory(cat)}
                 className={`rounded-xl px-3 py-1.5 text-xs font-medium transition ${
                   filterCategory === cat 
-                    ? 'bg-[#1E293B] text-white shadow' 
+                    ? 'bg-[#05102D] text-white shadow' 
                     : 'bg-white text-neutral-700 hover:bg-neutral-100 border border-neutral-200'
                 }`}
               >
@@ -201,8 +201,8 @@ function ThreePanelInbox({ activePersona = {} }: { activePersona: Persona }) {
           {/* Panel 1: Learning Queue (List) */}
           <div className="lg:col-span-4 rounded-2xl bg-white p-4 shadow-sm border border-neutral-200 flex flex-col h-[650px]">
             <div className="mb-3 flex items-center justify-between border-b pb-3">
-              <h2 className="font-bold text-[#1E293B] text-sm flex items-center gap-2">
-                <Inbox className="h-4 w-4 text-[#0EA5E9]" />
+              <h2 className="font-bold text-[#05102D] text-sm flex items-center gap-2">
+                <Inbox className="h-4 w-4 text-[#CDB178]" />
                 صف آموزش زیر ۱۵ دقیقه ({filteredCourses.length})
               </h2>
               <span className="text-[11px] text-neutral-500">زیر نظر اساتید</span>
@@ -215,12 +215,12 @@ function ThreePanelInbox({ activePersona = {} }: { activePersona: Persona }) {
                   onClick={() => setSelectedCourse(course)}
                   className={`cursor-pointer rounded-xl p-3.5 transition border ${
                     selectedCourse.id === course.id
-                      ? 'bg-[#F1F5F9] border-[#0EA5E9] shadow-sm'
+                      ? 'bg-[#FFF7E3] border-[#CDB178] shadow-sm'
                       : 'bg-white hover:bg-neutral-50 border-neutral-200'
                   }`}
                 >
                   <div className="flex items-start justify-between gap-2">
-                    <span className="rounded bg-[#F1F5F9] px-2 py-0.5 text-[10px] font-semibold text-[#1E293B]">
+                    <span className="rounded bg-[#FFF7E3] px-2 py-0.5 text-[10px] font-semibold text-[#05102D]">
                       {course.category}
                     </span>
                     <span className="flex items-center gap-1 text-[11px] font-medium text-neutral-500">
@@ -228,15 +228,15 @@ function ThreePanelInbox({ activePersona = {} }: { activePersona: Persona }) {
                       {course.durationMinutes} دقیقه
                     </span>
                   </div>
-                  <h3 className="mt-2 font-bold text-sm text-[#1E293B] line-clamp-1">{course.title}</h3>
+                  <h3 className="mt-2 font-bold text-sm text-[#05102D] line-clamp-1">{course.title}</h3>
                   <div className="mt-2 flex items-center justify-between text-[11px] text-neutral-500">
                     <span>مدرس: {course.instructor}</span>
                     {course.completed ? (
-                      <span className="flex items-center gap-1 text-[#0EA5E9] font-semibold">
+                      <span className="flex items-center gap-1 text-[#CDB178] font-semibold">
                         <CheckCircle2 className="h-3.5 w-3.5" /> تکمیل شده
                       </span>
                     ) : (
-                      <span className="text-[#0EA5E9] font-semibold">در حال انتظار</span>
+                      <span className="text-[#CDB178] font-semibold">در حال انتظار</span>
                     )}
                   </div>
                 </div>
@@ -247,16 +247,16 @@ function ThreePanelInbox({ activePersona = {} }: { activePersona: Persona }) {
           {/* Panel 2: Record Details & Video Player Simulation */}
           <div className="lg:col-span-5 rounded-2xl bg-white p-5 shadow-sm border border-neutral-200 flex flex-col h-[650px]">
             <div className="mb-3 flex items-center justify-between border-b pb-3">
-              <h2 className="font-bold text-[#1E293B] text-sm flex items-center gap-2">
-                <Play className="h-4 w-4 text-[#0EA5E9]" />
+              <h2 className="font-bold text-[#05102D] text-sm flex items-center gap-2">
+                <Play className="h-4 w-4 text-[#CDB178]" />
                 جزئیات رکورد و ویدیو آموزشی
               </h2>
               <button
                 onClick={() => toggleComplete(selectedCourse.id)}
                 className={`flex items-center gap-1 rounded-xl px-3 py-1 text-xs font-bold transition ${
                   selectedCourse.completed
-                    ? 'bg-[#F1F5F9] text-[#1E293B] hover:bg-[#F1F5F9]'
-                    : 'bg-[#0EA5E9] text-[#1E293B] hover:bg-[#0EA5E9]'
+                    ? 'bg-[#FFF7E3] text-[#05102D] hover:bg-[#FFF7E3]'
+                    : 'bg-[#CDB178] text-[#05102D] hover:bg-[#CDB178]'
                 }`}
               >
                 <Check className="h-3.5 w-3.5" />
@@ -266,18 +266,18 @@ function ThreePanelInbox({ activePersona = {} }: { activePersona: Persona }) {
 
             <div className="flex-1 overflow-y-auto space-y-4">
               {/* Simulated Video Player Box with subject image */}
-              <div className="relative overflow-hidden rounded-xl bg-[#1E293B] text-white aspect-video flex flex-col items-center justify-center p-6 text-center shadow-inner">
+              <div className="relative overflow-hidden rounded-xl bg-[#05102D] text-white aspect-video flex flex-col items-center justify-center p-6 text-center shadow-inner">
                 <img 
                   src="/__l5e/assets-v1/459d47c5-f16d-4fab-a010-5ab0d6e5f8eb/prototype-education.jpg" 
                   alt={selectedCourse.title} 
                   className="absolute inset-0 h-full w-full object-cover opacity-30"
                 />
                 <div className="relative z-10 space-y-3">
-                  <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#0EA5E9] text-[#1E293B] shadow-lg cursor-pointer hover:scale-110 transition">
+                  <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#CDB178] text-[#05102D] shadow-lg cursor-pointer hover:scale-110 transition">
                     <Play className="h-6 w-6 ml-0.5 fill-white" />
                   </div>
                   <div>
-                    <span className="text-xs font-medium text-[#0EA5E9]">میکرو لرنینگ ({selectedCourse.durationMinutes} دقیقه‌ای)</span>
+                    <span className="text-xs font-medium text-[#CDB178]">میکرو لرنینگ ({selectedCourse.durationMinutes} دقیقه‌ای)</span>
                     <h3 className="font-bold text-base mt-1">{selectedCourse.title}</h3>
                   </div>
                 </div>
@@ -291,13 +291,13 @@ function ThreePanelInbox({ activePersona = {} }: { activePersona: Persona }) {
               </div>
 
               <div className="grid grid-cols-2 gap-3 pt-2">
-                <div className="rounded-xl bg-[#F1F5F9] p-3 border border-[#F1F5F9]">
+                <div className="rounded-xl bg-[#FFF7E3] p-3 border border-[#FFF7E3]">
                   <span className="text-[10px] text-neutral-500">مدرس دوره</span>
-                  <p className="font-bold text-xs text-[#1E293B] mt-0.5">{selectedCourse.instructor}</p>
+                  <p className="font-bold text-xs text-[#05102D] mt-0.5">{selectedCourse.instructor}</p>
                 </div>
-                <div className="rounded-xl bg-[#F1F5F9] p-3 border border-[#F1F5F9]">
+                <div className="rounded-xl bg-[#FFF7E3] p-3 border border-[#FFF7E3]">
                   <span className="text-[10px] text-neutral-500">زمان کل</span>
-                  <p className="font-bold text-xs text-[#1E293B] mt-0.5">{selectedCourse.durationMinutes} دقیقه ویدیو تخصصی</p>
+                  <p className="font-bold text-xs text-[#05102D] mt-0.5">{selectedCourse.durationMinutes} دقیقه ویدیو تخصصی</p>
                 </div>
               </div>
             </div>
@@ -306,8 +306,8 @@ function ThreePanelInbox({ activePersona = {} }: { activePersona: Persona }) {
           {/* Panel 3: Customer / User Persona Details */}
           <div className="lg:col-span-3 rounded-2xl bg-white p-5 shadow-sm border border-neutral-200 flex flex-col h-[650px]">
             <div className="mb-3 flex items-center justify-between border-b pb-3">
-              <h2 className="font-bold text-[#1E293B] text-sm flex items-center gap-2">
-                <User className="h-4 w-4 text-[#0EA5E9]" />
+              <h2 className="font-bold text-[#05102D] text-sm flex items-center gap-2">
+                <User className="h-4 w-4 text-[#CDB178]" />
                 پروفایل کاربر / پرسونا
               </h2>
             </div>
@@ -317,10 +317,10 @@ function ThreePanelInbox({ activePersona = {} }: { activePersona: Persona }) {
                 <img 
                   src={activePersona.avatar} 
                   alt={activePersona.name} 
-                  className="mx-auto h-20 w-20 rounded-full object-cover border-2 border-[#0EA5E9] shadow-md"
+                  className="mx-auto h-20 w-20 rounded-full object-cover border-2 border-[#CDB178] shadow-md"
                 />
-                <h3 className="mt-3 font-bold text-base text-[#1E293B]">{activePersona.name}</h3>
-                <span className="inline-block mt-1 rounded bg-[#F1F5F9] px-2.5 py-0.5 text-[11px] font-bold text-[#1E293B]">
+                <h3 className="mt-3 font-bold text-base text-[#05102D]">{activePersona.name}</h3>
+                <span className="inline-block mt-1 rounded bg-[#FFF7E3] px-2.5 py-0.5 text-[11px] font-bold text-[#05102D]">
                   {activePersona.title}
                 </span>
               </div>
@@ -328,26 +328,26 @@ function ThreePanelInbox({ activePersona = {} }: { activePersona: Persona }) {
               <div className="space-y-3 pt-2">
                 <div className="rounded-xl bg-neutral-50 p-3 border border-neutral-200">
                   <span className="text-[10px] font-semibold text-neutral-500">سطح فعلی در پلتفرم:</span>
-                  <p className="text-xs font-bold text-[#1E293B] mt-0.5">{activePersona.level}</p>
+                  <p className="text-xs font-bold text-[#05102D] mt-0.5">{activePersona.level}</p>
                 </div>
 
                 <div className="rounded-xl bg-neutral-50 p-3 border border-neutral-200">
                   <span className="text-[10px] font-semibold text-neutral-500">هدف اصلی بیزینس:</span>
-                  <p className="text-xs font-bold text-[#1E293B] mt-0.5">{activePersona.goal}</p>
+                  <p className="text-xs font-bold text-[#05102D] mt-0.5">{activePersona.goal}</p>
                 </div>
 
                 <div className="rounded-xl bg-neutral-50 p-3 border border-neutral-200">
                   <span className="text-[10px] font-semibold text-neutral-500">بزرگ‌ترین چالش:</span>
-                  <p className="text-xs font-bold text-[#0EA5E9] mt-0.5">{activePersona.challenge}</p>
+                  <p className="text-xs font-bold text-[#CDB178] mt-0.5">{activePersona.challenge}</p>
                 </div>
 
-                <div className="rounded-xl bg-[#1E293B] text-white p-3 shadow">
+                <div className="rounded-xl bg-[#05102D] text-white p-3 shadow">
                   <div className="flex justify-between text-xs mb-1">
                     <span>پیشرفت کلی یادگیری</span>
                     <span className="font-bold">{activePersona.progress}٪</span>
                   </div>
                   <div className="h-2 w-full rounded-full bg-white/20">
-                    <div className="h-2 rounded-full bg-[#0EA5E9]" style={{ width: `${activePersona.progress}%` }} />
+                    <div className="h-2 rounded-full bg-[#CDB178]" style={{ width: `${activePersona.progress}%` }} />
                   </div>
                 </div>
               </div>
@@ -392,18 +392,18 @@ function SalesToolkit() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F1F5F9] pb-12 pt-6" dir="rtl">
+    <div className="min-h-screen bg-[#FFF7E3] pb-12 pt-6" dir="rtl">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
 
         {toast && (
-          <div className="mb-4 rounded-xl bg-[#1E293B] p-3 text-sm text-white shadow-lg flex items-center justify-between border-r-4 border-[#0EA5E9]">
+          <div className="mb-4 rounded-xl bg-[#05102D] p-3 text-sm text-white shadow-lg flex items-center justify-between border-r-4 border-[#CDB178]">
             <span>{toast}</span>
-            <CheckCircle2 className="h-5 w-5 text-[#0EA5E9]" />
+            <CheckCircle2 className="h-5 w-5 text-[#CDB178]" />
           </div>
         )}
 
         <div className="mb-6">
-          <h1 className="text-2xl font-black text-[#1E293B]">جعبه‌ابزار فروش و اسکریپت‌های آماده</h1>
+          <h1 className="text-2xl font-black text-[#05102D]">جعبه‌ابزار فروش و اسکریپت‌های آماده</h1>
           <p className="text-sm text-neutral-600">ابزارهای عملیاتی، متون تماس تلفنی و محاسبه‌گرهای تخصصی برای افزایش سریع فروش</p>
         </div>
 
@@ -419,12 +419,12 @@ function SalesToolkit() {
                   onClick={() => setActiveTool(tool)}
                   className={`cursor-pointer rounded-2xl p-4 transition border bg-white ${
                     isSelected 
-                      ? 'border-[#0EA5E9] shadow-md ring-2 ring-[#F1F5F9]' 
+                      ? 'border-[#CDB178] shadow-md ring-2 ring-[#FFF7E3]' 
                       : 'border-neutral-200 hover:border-neutral-300'
                   }`}
                 >
                   <div className="flex items-center justify-between mb-1">
-                    <span className="rounded bg-[#F1F5F9] px-2.5 py-0.5 text-[11px] font-bold text-[#1E293B]">
+                    <span className="rounded bg-[#FFF7E3] px-2.5 py-0.5 text-[11px] font-bold text-[#05102D]">
                       {tool.type === 'script' ? 'اسکریپت تلفنی' : tool.type === 'canvas' ? 'بوم استراتژی' : tool.type === 'calculator' ? 'ماشین‌حساب' : 'چک‌لیست'}
                     </span>
                     <span className="text-[11px] text-neutral-500 flex items-center gap-1">
@@ -432,7 +432,7 @@ function SalesToolkit() {
                       {tool.downloadsCount} دانلود
                     </span>
                   </div>
-                  <h3 className="font-bold text-sm text-[#1E293B] mt-2">{tool.title}</h3>
+                  <h3 className="font-bold text-sm text-[#05102D] mt-2">{tool.title}</h3>
                   <p className="text-xs text-neutral-600 mt-1 line-clamp-2">{tool.description}</p>
                 </div>
               );
@@ -443,17 +443,17 @@ function SalesToolkit() {
           <div className="lg:col-span-7 rounded-2xl bg-white p-6 shadow-sm border border-neutral-200">
             <div className="flex items-center justify-between border-b pb-4 mb-4">
               <div>
-                <span className="rounded bg-[#1E293B] px-2.5 py-1 text-[11px] font-bold text-white">
+                <span className="rounded bg-[#05102D] px-2.5 py-1 text-[11px] font-bold text-white">
                   {activeTool.type === 'calculator' ? 'ابزار تعاملی' : 'محتوای آماده'}
                 </span>
-                <h2 className="text-lg font-bold text-[#1E293B] mt-2">{activeTool.title}</h2>
+                <h2 className="text-lg font-bold text-[#05102D] mt-2">{activeTool.title}</h2>
               </div>
               
               <div className="flex gap-2">
                 {activeTool.type === 'script' && (
                   <button
                     onClick={() => handleCopy(activeTool.content)}
-                    className="flex items-center gap-1.5 rounded-xl bg-[#0EA5E9] hover:bg-[#0EA5E9] px-4 py-2 text-xs font-bold text-[#1E293B] shadow transition"
+                    className="flex items-center gap-1.5 rounded-xl bg-[#CDB178] hover:bg-[#CDB178] px-4 py-2 text-xs font-bold text-[#05102D] shadow transition"
                   >
                     {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
                     <span>{copied ? 'کپی شد' : 'کپی اسکریپت'}</span>
@@ -461,7 +461,7 @@ function SalesToolkit() {
                 )}
                 <button
                   onClick={() => handleDownload(activeTool)}
-                  className="flex items-center gap-1.5 rounded-xl bg-[#1E293B] hover:bg-[#1E293B] px-4 py-2 text-xs font-bold text-white shadow transition"
+                  className="flex items-center gap-1.5 rounded-xl bg-[#05102D] hover:bg-[#05102D] px-4 py-2 text-xs font-bold text-white shadow transition"
                 >
                   <Download className="h-4 w-4" />
                   <span>دانلود فایل</span>
@@ -473,9 +473,9 @@ function SalesToolkit() {
 
             {/* If calculator, render live interactive calculator */}
             {activeTool.type === 'calculator' ? (
-              <div className="space-y-5 bg-[#F1F5F9]/60 p-5 rounded-2xl border border-[#F1F5F9]">
-                <h3 className="font-bold text-sm text-[#1E293B] flex items-center gap-2">
-                  <Calculator className="h-4 w-4 text-[#0EA5E9]" />
+              <div className="space-y-5 bg-[#FFF7E3]/60 p-5 rounded-2xl border border-[#FFF7E3]">
+                <h3 className="font-bold text-sm text-[#05102D] flex items-center gap-2">
+                  <Calculator className="h-4 w-4 text-[#CDB178]" />
                   محاسبه‌گر آنلاین پیش‌بینی فروش و درآمد
                 </h3>
 
@@ -491,7 +491,7 @@ function SalesToolkit() {
                       step="100"
                       value={calcTraffic}
                       onChange={(e) => setCalcTraffic(Number(e.target.value))}
-                      className="w-full accent-[#0EA5E9]"
+                      className="w-full accent-[#CDB178]"
                     />
                   </div>
 
@@ -506,7 +506,7 @@ function SalesToolkit() {
                       step="0.5"
                       value={calcConversion}
                       onChange={(e) => setCalcConversion(Number(e.target.value))}
-                      className="w-full accent-[#0EA5E9]"
+                      className="w-full accent-[#CDB178]"
                     />
                   </div>
 
@@ -519,24 +519,24 @@ function SalesToolkit() {
                       step="100000"
                       value={calcPrice}
                       onChange={(e) => setCalcPrice(Number(e.target.value))}
-                      className="w-full rounded-xl bg-white p-2.5 text-xs border border-neutral-300 font-bold text-[#1E293B]"
+                      className="w-full rounded-xl bg-white p-2.5 text-xs border border-neutral-300 font-bold text-[#05102D]"
                     />
                   </div>
                 </div>
 
-                <div className="grid grid-cols-2 gap-4 pt-4 border-t border-[#F1F5F9]">
-                  <div className="rounded-xl bg-white p-4 shadow-sm border border-[#F1F5F9]">
+                <div className="grid grid-cols-2 gap-4 pt-4 border-t border-[#FFF7E3]">
+                  <div className="rounded-xl bg-white p-4 shadow-sm border border-[#FFF7E3]">
                     <span className="text-[11px] text-neutral-500">تعداد فروش تخمینی</span>
-                    <p className="text-lg font-black text-[#1E293B] mt-1">{(estimatedSales ?? 0).toLocaleString()} عدد</p>
+                    <p className="text-lg font-black text-[#05102D] mt-1">{(estimatedSales ?? 0).toLocaleString()} عدد</p>
                   </div>
-                  <div className="rounded-xl bg-[#1E293B] p-4 text-white shadow">
-                    <span className="text-[11px] text-[#0EA5E9]">درآمد ناخالص پیش‌بینی شده</span>
-                    <p className="text-lg font-black text-[#0EA5E9] mt-1">{(estimatedRevenue ?? 0).toLocaleString()} تومان</p>
+                  <div className="rounded-xl bg-[#05102D] p-4 text-white shadow">
+                    <span className="text-[11px] text-[#CDB178]">درآمد ناخالص پیش‌بینی شده</span>
+                    <p className="text-lg font-black text-[#CDB178] mt-1">{(estimatedRevenue ?? 0).toLocaleString()} تومان</p>
                   </div>
                 </div>
               </div>
             ) : (
-              <div className="rounded-2xl bg-[#1E293B] text-white p-5 font-mono text-xs leading-relaxed whitespace-pre-wrap shadow-inner border border-[#1E293B]">
+              <div className="rounded-2xl bg-[#05102D] text-white p-5 font-mono text-xs leading-relaxed whitespace-pre-wrap shadow-inner border border-[#05102D]">
                 {activeTool.content}
               </div>
             )}
@@ -566,15 +566,15 @@ function PricingPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F1F5F9] pb-16 pt-8" dir="rtl">
+    <div className="min-h-screen bg-[#FFF7E3] pb-16 pt-8" dir="rtl">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         
         {/* Header */}
         <div className="mx-auto max-w-2xl text-center mb-10">
-          <span className="rounded-full bg-[#F1F5F9] px-3 py-1 text-xs font-bold text-[#1E293B]">
+          <span className="rounded-full bg-[#FFF7E3] px-3 py-1 text-xs font-bold text-[#05102D]">
             سرمایه‌گذاری روی آینده بیزینس
           </span>
-          <h1 className="text-3xl font-black text-[#1E293B] mt-3">تعرفه‌های اشتراک سالانه مینی فروشنده</h1>
+          <h1 className="text-3xl font-black text-[#05102D] mt-3">تعرفه‌های اشتراک سالانه مینی فروشنده</h1>
           <p className="text-sm text-neutral-600 mt-2">
             با انتخاب پلن مناسب، به تمام دوره‌های میکرو لرنینگ، اسکریپت‌ها و ابزارهای رشد دسترسی کامل داشته باشید.
           </p>
@@ -583,7 +583,7 @@ function PricingPage() {
             <button
               onClick={() => setIsAnnual(true)}
               className={`rounded-full px-5 py-2 text-xs font-bold transition ${
-                isAnnual ? 'bg-[#1E293B] text-white shadow' : 'text-neutral-600 hover:text-black'
+                isAnnual ? 'bg-[#05102D] text-white shadow' : 'text-neutral-600 hover:text-black'
               }`}
             >
               اشتراک سالانه (۲۰٪ تخفیف)
@@ -591,7 +591,7 @@ function PricingPage() {
             <button
               onClick={() => setIsAnnual(false)}
               className={`rounded-full px-5 py-2 text-xs font-bold transition ${
-                !isAnnual ? 'bg-[#1E293B] text-white shadow' : 'text-neutral-600 hover:text-black'
+                !isAnnual ? 'bg-[#05102D] text-white shadow' : 'text-neutral-600 hover:text-black'
               }`}
             >
               اشتراک ۶ ماهه
@@ -608,20 +608,20 @@ function PricingPage() {
                 key={plan.id}
                 className={`relative flex flex-col rounded-3xl bg-white p-8 shadow-sm transition border ${
                   isPopular 
-                    ? 'border-[#0EA5E9] ring-2 ring-[#F1F5F9] shadow-xl scale-105 md:-translate-y-2' 
+                    ? 'border-[#CDB178] ring-2 ring-[#FFF7E3] shadow-xl scale-105 md:-translate-y-2' 
                     : 'border-neutral-200 hover:border-neutral-300'
                 }`}
               >
                 {isPopular && (
-                  <span className="absolute -top-4 right-1/2 translate-x-1/2 rounded-full bg-[#0EA5E9] px-4 py-1 text-xs font-bold text-[#1E293B] shadow">
+                  <span className="absolute -top-4 right-1/2 translate-x-1/2 rounded-full bg-[#CDB178] px-4 py-1 text-xs font-bold text-[#05102D] shadow">
                     ⭐ پرفروش‌ترین پلن آرش و مدیران
                   </span>
                 )}
 
                 <div className="mb-6">
-                  <h3 className="font-bold text-lg text-[#1E293B]">{plan.name}</h3>
+                  <h3 className="font-bold text-lg text-[#05102D]">{plan.name}</h3>
                   <div className="mt-4 flex items-baseline gap-1">
-                    <span className="text-3xl font-black text-[#1E293B]">{plan.priceToman}</span>
+                    <span className="text-3xl font-black text-[#05102D]">{plan.priceToman}</span>
                     <span className="text-xs text-neutral-500">تومان / سالانه</span>
                   </div>
                 </div>
@@ -629,7 +629,7 @@ function PricingPage() {
                 <div className="flex-1 space-y-3 border-t border-neutral-100 pt-6 mb-8">
                   {plan.features.map((feat, idx) => (
                     <div key={idx} className="flex items-start gap-2.5 text-xs text-neutral-700">
-                      <CheckCircle2 className="h-4 w-4 text-[#0EA5E9] shrink-0 mt-0.5" />
+                      <CheckCircle2 className="h-4 w-4 text-[#CDB178] shrink-0 mt-0.5" />
                       <span>{feat}</span>
                     </div>
                   ))}
@@ -643,8 +643,8 @@ function PricingPage() {
                   }}
                   className={`w-full rounded-2xl py-3 text-xs font-bold shadow transition ${
                     isPopular 
-                      ? 'bg-[#0EA5E9] hover:bg-[#0EA5E9] text-[#1E293B]' 
-                      : 'bg-[#1E293B] hover:bg-[#1E293B] text-white'
+                      ? 'bg-[#CDB178] hover:bg-[#CDB178] text-[#05102D]' 
+                      : 'bg-[#05102D] hover:bg-[#05102D] text-white'
                   }`}
                 >
                   انتخاب و خرید {plan.name.split(' ')[0]}
@@ -657,10 +657,10 @@ function PricingPage() {
         {/* Checkout Modal */}
         {checkoutModal && (
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
-            <div className="relative w-full max-w-md rounded-3xl bg-white p-6 shadow-2xl border border-[#F1F5F9] animate-in fade-in zoom-in-95">
+            <div className="relative w-full max-w-md rounded-3xl bg-white p-6 shadow-2xl border border-[#FFF7E3] animate-in fade-in zoom-in-95">
               
               <div className="flex items-center justify-between border-b pb-4 mb-4">
-                <h3 className="font-bold text-base text-[#1E293B]">تکمیل خرید و فعال‌سازی اشتراک</h3>
+                <h3 className="font-bold text-base text-[#05102D]">تکمیل خرید و فعال‌سازی اشتراک</h3>
                 <button 
                   onClick={() => setCheckoutModal(false)}
                   className="rounded-full bg-neutral-100 hover:bg-neutral-200 p-2 text-neutral-600"
@@ -671,30 +671,30 @@ function PricingPage() {
 
               {successPaid ? (
                 <div className="py-8 text-center space-y-4">
-                  <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#F1F5F9] text-[#1E293B] shadow-inner">
+                  <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#FFF7E3] text-[#05102D] shadow-inner">
                     <CheckCircle2 className="h-10 w-10" />
                   </div>
-                  <h4 className="font-bold text-lg text-[#1E293B]">پرداخت موفقیت‌آمیز بود!</h4>
+                  <h4 className="font-bold text-lg text-[#05102D]">پرداخت موفقیت‌آمیز بود!</h4>
                   <p className="text-xs text-neutral-600">
-                    اشتراک <span className="font-bold text-[#0EA5E9]">{selectedPlan.name}</span> با موفقیت برای حساب شما فعال شد.
+                    اشتراک <span className="font-bold text-[#CDB178]">{selectedPlan.name}</span> با موفقیت برای حساب شما فعال شد.
                   </p>
                   <button
                     onClick={() => setCheckoutModal(false)}
-                    className="w-full rounded-2xl bg-[#1E293B] py-3 text-xs font-bold text-white shadow hover:bg-[#1E293B] transition"
+                    className="w-full rounded-2xl bg-[#05102D] py-3 text-xs font-bold text-white shadow hover:bg-[#05102D] transition"
                   >
                     بازگشت به داشبورد و شروع یادگیری
                   </button>
                 </div>
               ) : (
                 <form onSubmit={handleSimulatePayment} className="space-y-4">
-                  <div className="rounded-2xl bg-[#F1F5F9] p-4 border border-[#F1F5F9]">
+                  <div className="rounded-2xl bg-[#FFF7E3] p-4 border border-[#FFF7E3]">
                     <div className="flex justify-between text-xs text-neutral-600 mb-1">
                       <span>پلن انتخابی:</span>
-                      <span className="font-bold text-[#1E293B]">{selectedPlan.name}</span>
+                      <span className="font-bold text-[#05102D]">{selectedPlan.name}</span>
                     </div>
                     <div className="flex justify-between text-xs text-neutral-600">
                       <span>مبلغ قابل پرداخت:</span>
-                      <span className="font-bold text-[#0EA5E9] text-sm">{selectedPlan.priceDisplay}</span>
+                      <span className="font-bold text-[#CDB178] text-sm">{selectedPlan.priceDisplay}</span>
                     </div>
                   </div>
 
@@ -718,15 +718,15 @@ function PricingPage() {
                     />
                   </div>
 
-                  <div className="rounded-xl bg-[#F1F5F9] p-3 text-[11px] text-[#1E293B] border border-[#F1F5F9] flex items-start gap-2">
-                    <ShieldCheck className="h-4 w-4 shrink-0 mt-0.5 text-[#0EA5E9]" />
+                  <div className="rounded-xl bg-[#FFF7E3] p-3 text-[11px] text-[#05102D] border border-[#FFF7E3] flex items-start gap-2">
+                    <ShieldCheck className="h-4 w-4 shrink-0 mt-0.5 text-[#CDB178]" />
                     <span>درگاه پرداخت تستی امن مینی فروشنده. پس از کلیک روی دکمه پرداخت، اشتراک فوراً فعال می‌شود.</span>
                   </div>
 
                   <button
                     type="submit"
                     disabled={loadingPay}
-                    className="w-full rounded-2xl bg-[#0EA5E9] hover:bg-[#0EA5E9] py-3.5 text-xs font-bold text-[#1E293B] shadow transition flex items-center justify-center gap-2"
+                    className="w-full rounded-2xl bg-[#CDB178] hover:bg-[#CDB178] py-3.5 text-xs font-bold text-[#05102D] shadow transition flex items-center justify-center gap-2"
                   >
                     {loadingPay ? (
                       <>
@@ -792,18 +792,18 @@ function SettingsTasks({ activePersona = {} }: { activePersona: Persona }) {
   };
 
   return (
-    <div className="min-h-screen bg-[#F1F5F9] pb-12 pt-6" dir="rtl">
+    <div className="min-h-screen bg-[#FFF7E3] pb-12 pt-6" dir="rtl">
       <div className="mx-auto max-w-5xl px-4 sm:px-6">
 
         {toast && (
-          <div className="mb-4 rounded-xl bg-[#1E293B] p-3 text-sm text-white shadow-lg flex items-center justify-between border-r-4 border-[#0EA5E9]">
+          <div className="mb-4 rounded-xl bg-[#05102D] p-3 text-sm text-white shadow-lg flex items-center justify-between border-r-4 border-[#CDB178]">
             <span>{toast}</span>
-            <CheckCircle2 className="h-5 w-5 text-[#0EA5E9]" />
+            <CheckCircle2 className="h-5 w-5 text-[#CDB178]" />
           </div>
         )}
 
         <div className="mb-6">
-          <h1 className="text-2xl font-black text-[#1E293B]">سیستم مدیریت تسک‌ها و تنظیمات حساب</h1>
+          <h1 className="text-2xl font-black text-[#05102D]">سیستم مدیریت تسک‌ها و تنظیمات حساب</h1>
           <p className="text-sm text-neutral-600">پیگیری وظایف روزانه فروش و شخصی‌سازی پروفایل کاربری مینی فروشنده</p>
         </div>
 
@@ -812,8 +812,8 @@ function SettingsTasks({ activePersona = {} }: { activePersona: Persona }) {
           {/* Tasks Manager (8 cols) */}
           <div className="md:col-span-8 rounded-2xl bg-white p-6 shadow-sm border border-neutral-200">
             <div className="flex items-center justify-between border-b pb-4 mb-4">
-              <h2 className="font-bold text-sm text-[#1E293B] flex items-center gap-2">
-                <CheckCircle2 className="h-4 w-4 text-[#0EA5E9]" />
+              <h2 className="font-bold text-sm text-[#05102D] flex items-center gap-2">
+                <CheckCircle2 className="h-4 w-4 text-[#CDB178]" />
                 فهرست تسک‌های فروش روزانه ({tasks.length})
               </h2>
             </div>
@@ -825,11 +825,11 @@ function SettingsTasks({ activePersona = {} }: { activePersona: Persona }) {
                 placeholder="افزودن تسک جدید (مثلاً: پیگیری لیدهای اینستاگرام)…"
                 value={newTaskTitle}
                 onChange={(e) => setNewTaskTitle(e.target.value)}
-                className="flex-1 rounded-xl bg-neutral-50 px-4 py-2.5 text-xs border border-neutral-300 font-medium focus:outline-none focus:border-[#0EA5E9]"
+                className="flex-1 rounded-xl bg-neutral-50 px-4 py-2.5 text-xs border border-neutral-300 font-medium focus:outline-none focus:border-[#CDB178]"
               />
               <button
                 type="submit"
-                className="flex items-center gap-1 rounded-xl bg-[#0EA5E9] hover:bg-[#0EA5E9] px-4 py-2.5 text-xs font-bold text-[#1E293B] shadow transition"
+                className="flex items-center gap-1 rounded-xl bg-[#CDB178] hover:bg-[#CDB178] px-4 py-2.5 text-xs font-bold text-[#05102D] shadow transition"
               >
                 <Plus className="h-4 w-4" />
                 <span>افزودن</span>
@@ -847,16 +847,16 @@ function SettingsTasks({ activePersona = {} }: { activePersona: Persona }) {
                       onClick={() => toggleTaskStatus(task.id)}
                       className={`flex h-5 w-5 items-center justify-center rounded-md transition ${
                         task.status === 'completed' 
-                          ? 'bg-[#0EA5E9] text-[#1E293B]' 
+                          ? 'bg-[#CDB178] text-[#05102D]' 
                           : task.status === 'in_progress'
-                          ? 'bg-[#0EA5E9] text-[#1E293B]'
+                          ? 'bg-[#CDB178] text-[#05102D]'
                           : 'border-2 border-neutral-400 bg-white'
                       }`}
                     >
                       {task.status === 'completed' && <Check className="h-3 w-3" />}
                     </button>
                     <div>
-                      <p className={`text-xs font-bold ${task.status === 'completed' ? 'line-through text-neutral-400' : 'text-[#1E293B]'}`}>
+                      <p className={`text-xs font-bold ${task.status === 'completed' ? 'line-through text-neutral-400' : 'text-[#05102D]'}`}>
                         {task.title}
                       </p>
                       <span className="text-[10px] text-neutral-500 mt-0.5 block">مهلت: {task.dueDate}</span>
@@ -865,14 +865,14 @@ function SettingsTasks({ activePersona = {} }: { activePersona: Persona }) {
 
                   <div className="flex items-center gap-2">
                     <span className={`rounded px-2 py-0.5 text-[10px] font-semibold ${
-                      task.status === 'completed' ? 'bg-[#F1F5F9] text-[#1E293B]' :
-                      task.status === 'in_progress' ? 'bg-[#F1F5F9] text-[#1E293B]' : 'bg-neutral-200 text-neutral-700'
+                      task.status === 'completed' ? 'bg-[#FFF7E3] text-[#05102D]' :
+                      task.status === 'in_progress' ? 'bg-[#FFF7E3] text-[#05102D]' : 'bg-neutral-200 text-neutral-700'
                     }`}>
                       {task.status === 'completed' ? 'تکمیل شده' : task.status === 'in_progress' ? 'در حال اجرا' : 'انتظار'}
                     </span>
                     <button
                       onClick={() => deleteTask(task.id)}
-                      className="text-neutral-400 hover:text-[#0EA5E9] p-1 transition"
+                      className="text-neutral-400 hover:text-[#CDB178] p-1 transition"
                       title="حذف تسک"
                     >
                       <Trash2 className="h-4 w-4" />
@@ -885,7 +885,7 @@ function SettingsTasks({ activePersona = {} }: { activePersona: Persona }) {
 
           {/* Account Settings (4 cols) */}
           <div className="md:col-span-4 rounded-2xl bg-white p-6 shadow-sm border border-neutral-200 space-y-4">
-            <h2 className="font-bold text-sm text-[#1E293B] border-b pb-3">تنظیمات پروفایل و اعلان‌ها</h2>
+            <h2 className="font-bold text-sm text-[#05102D] border-b pb-3">تنظیمات پروفایل و اعلان‌ها</h2>
 
             <div className="space-y-3">
               <div>
@@ -911,11 +911,11 @@ function SettingsTasks({ activePersona = {} }: { activePersona: Persona }) {
                 <span className="block text-[11px] font-semibold text-neutral-700 mb-2">تنظیمات نوتیفیکیشن</span>
                 <div className="space-y-2 text-xs">
                   <label className="flex items-center gap-2 cursor-pointer">
-                    <input type="checkbox" defaultChecked className="accent-[#0EA5E9]" />
+                    <input type="checkbox" defaultChecked className="accent-[#CDB178]" />
                     <span>یادآوری تسک‌های روزانه فروش</span>
                   </label>
                   <label className="flex items-center gap-2 cursor-pointer">
-                    <input type="checkbox" defaultChecked className="accent-[#0EA5E9]" />
+                    <input type="checkbox" defaultChecked className="accent-[#CDB178]" />
                     <span>اطلاع‌رسانی دوره‌های جدید زیر ۱۵ دقیقه</span>
                   </label>
                 </div>
@@ -924,7 +924,7 @@ function SettingsTasks({ activePersona = {} }: { activePersona: Persona }) {
               <div className="pt-4">
                 <button
                   onClick={() => alert('تغییرات پروفایل با موفقیت ذخیره شد.')}
-                  className="w-full rounded-xl bg-[#1E293B] hover:bg-[#1E293B] py-2.5 text-xs font-bold text-white shadow transition"
+                  className="w-full rounded-xl bg-[#05102D] hover:bg-[#05102D] py-2.5 text-xs font-bold text-white shadow transition"
                 >
                   ذخیره تغییرات
                 </button>
@@ -972,7 +972,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F1F5F9] font-sans text-[#1E293B] antialiased" dir="rtl">
+    <div className="min-h-screen bg-[#FFF7E3] font-sans text-[#05102D] antialiased" dir="rtl">
       {/* Navbar shared across app */}
       <Navbar
         currentTab={currentTab}
@@ -1016,14 +1016,14 @@ export default function App() {
       </main>
 
       {/* Footer */}
-      <footer className="bg-[#1E293B] text-white py-8 border-t border-[#1E293B]/40 text-xs">
+      <footer className="bg-[#05102D] text-white py-8 border-t border-[#05102D]/40 text-xs">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-2">
             <span className="font-bold">مینی فروشنده (Mini Forooshande)</span>
-            <span className="text-[#0EA5E9]">|</span>
-            <span className="text-[#F1F5F9]/85">پلتفرم تخصصی آموزش فروش و مارکتینگ</span>
+            <span className="text-[#CDB178]">|</span>
+            <span className="text-[#FFF7E3]/85">پلتفرم تخصصی آموزش فروش و مارکتینگ</span>
           </div>
-          <div className="flex gap-4 text-[#F1F5F9]/85">
+          <div className="flex gap-4 text-[#FFF7E3]/85">
             <button onClick={() => changeTab('landing')} className="hover:text-white">لندینگ</button>
             <button onClick={() => changeTab('dashboard')} className="hover:text-white">داشبورد</button>
             <button onClick={() => changeTab('toolkit')} className="hover:text-white">جعبه‌ابزار</button>
