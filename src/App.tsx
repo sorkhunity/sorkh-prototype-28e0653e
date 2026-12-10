@@ -1,3 +1,4 @@
+import OrganizationServices from "./components/OrganizationServices";
 import React, { useState, useEffect } from 'react';
 import { PERSONAS, COURSES, SALES_TOOLS, PRICING_PLANS, INITIAL_TASKS } from './data/mockData';
 import { Persona, Course, SalesTool, PricingPlan, TaskItem } from './types';
@@ -188,7 +189,8 @@ function Navbar({ currentTab, setCurrentTab, activePersona = {}, setActivePerson
           );
         })}
       </div>
-    </header>
+    <OrganizationServices business={"پلتفرم آموزش و توسعه کسب‌وکار در حوزه فر"} />
+</header>
   );
 }
 
