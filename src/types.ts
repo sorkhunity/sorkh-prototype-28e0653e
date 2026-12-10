@@ -1,3 +1,16 @@
+export interface OrganizationService {
+  id: string;
+  name: string;
+  category: string;
+  description: string;
+  city: string;
+  rating: number;
+  reviewsCount: number;
+  verified: boolean;
+  phone: string;
+  website: string;
+}
+
 export interface Persona {
   id: string;
   name: string;
@@ -46,4 +59,10 @@ export interface TaskItem {
   status: 'completed' | 'in_progress' | 'pending';
   dueDate: string;
   assignedPersona: string;
+}
+
+export interface OrganizationService {
+  id: string;
+  title: string;
+  description: string;
 }

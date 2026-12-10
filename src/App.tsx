@@ -97,72 +97,20 @@ function Navbar({ currentTab, setCurrentTab, activePersona = {}, setActivePerson
           })}
         </nav>
 
-        {/* Persona Switcher & CTA */}
+        {/* Login / Signup CTA Button */}
         <div className="flex items-center gap-3">
-          <div className="relative">
-            <button
-              onClick={() => setPersonaDropdownOpen(!personaDropdownOpen)}
-              className="flex items-center gap-2 rounded-xl bg-[#F1F5F9]/10 hover:bg-[#F1F5F9]/20 px-3 py-2 text-xs font-medium text-[#1E293B] border border-[#0EA5E9]/20 transition"
-              title="تغییر پرسونا"
-            >
-              <img 
-                src={activePersona.avatar} 
-                alt={activePersona.name} 
-                className="h-6 w-6 rounded-full object-cover border border-[#0EA5E9]"
-              />
-              <span className="hidden sm:inline font-semibold">{activePersona.name}</span>
-              <span className="rounded bg-[#0EA5E9] px-1.5 py-0.5 text-[10px] text-[#1E293B]">
-                {activePersona.level.split(' ')[0]}
-              </span>
-            </button>
-
-            {personaDropdownOpen && (
-              <div className="absolute left-0 mt-2 w-72 rounded-2xl bg-[#1E293B] border border-[#0EA5E9]/30 p-3 shadow-2xl z-50">
-                <div className="mb-2 px-2 text-[11px] font-bold text-[#0EA5E9]">
-                  تغییر پرسونا (کاربر فعال سیستم):
-                </div>
-                <div className="space-y-1.5">
-                  {PERSONAS.map((p) => (
-                    <button
-                      key={p.id}
-                      onClick={() => {
-                        setActivePersona?.(p);
-                        setPersonaDropdownOpen(false);
-                      }}
-                      className={`w-full flex items-center gap-3 rounded-xl p-2 text-start text-xs transition ${
-                        activePersona.id === p.id 
-                          ? 'bg-[#0EA5E9] text-[#1E293B] font-bold' 
-                          : 'hover:bg-[#1E293B]/50 text-[#F1F5F9]'
-                      }`}
-                    >
-                      <img src={p.avatar} alt={p.name} className="h-8 w-8 rounded-full object-cover" />
-                      <div>
-                        <div className="font-semibold">{p.name}</div>
-                        <div className="text-[10px] text-[#F1F5F9]/70">{p.title}</div>
-                      </div>
-                    </button>
-                  ))}
-                </div>
-                <div className="mt-3 border-t border-[#1E293B]/60 pt-2 text-center">
-                  <button 
-                    onClick={() => {
-                      setPersonaDropdownOpen(false);
-                      onOpenAssessment?.();
-                    }}
-                    className="text-[11px] text-[#0EA5E9] hover:underline font-semibold"
-                  >
-                    ✨ انجام آزمون تعیین سطح هوشمند
-                  </button>
-                </div>
-              </div>
-            )}
-          </div>
+          <button
+            onClick={() => setCurrentTab('landing')}
+            className="flex items-center gap-2 rounded-xl bg-[#0EA5E9] hover:bg-[#0EA5E9]/90 px-4 py-2.5 text-xs font-bold text-[#1E293B] shadow-md transition"
+          >
+            <Sparkles className="h-4 w-4" />
+            <span>ورود / ثبت‌نام</span>
+          </button>
 
           <button
             onClick={() => setCurrentTab?.('pricing')}
-            className="hidden sm:flex items-center gap-1.5 rounded-xl bg-[#0EA5E9] hover:bg-[#0EA5E9] px-4 py-2 text-xs font-bold text-[#1E293B] shadow transition"
+            className="hidden sm:flex items-center gap-1.5 rounded-xl bg-white/10 hover:bg-white/20 px-4 py-2 text-xs font-bold text-white transition"
           >
-            <Sparkles className="h-4 w-4" />
             <span>ارتقای پلن</span>
           </button>
         </div>
@@ -992,8 +940,7 @@ function SettingsTasks({ activePersona = {} }: { activePersona: Persona }) {
 
 // --- Main App Component ---
 export default function App() {
-  const [currentTab, setCurrentTab] = useState<string>('landing');
-  const [activePersona, setActivePersona] = useState<Persona>(PERSONAS[0]); // Default Sara
+  const personas = PERSONAS;
 
   // Check URL hash for routing sync
   useEffect(() => {
@@ -1033,14 +980,19 @@ export default function App() {
       <main>
         {currentTab === 'landing' && (
           <LandingPage 
-            onNavigateDashboard={() => changeTab('dashboard')} 
-            onSelectPersona={setActivePersona}
+            activePersona={activePersona}
+            setActivePersona={setActivePersona}
+            onNavigate={(tab) => changeTab(tab)}
+            allPersonas={personas}
           />
         )}
         {currentTab === 'dashboard' && (
           <DashboardPage 
             activePersona={activePersona} 
-            onNavigate={(tab) => changeTab(tab)} 
+            courses={courses}
+            tasks={tasks}
+            onNavigate={(tab) => changeTab(tab)}
+            onToggleTask={(id) => handleToggleTask(id)}
           />
         )}
         {currentTab === 'inbox' && (
