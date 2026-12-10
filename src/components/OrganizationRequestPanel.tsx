@@ -10,7 +10,7 @@ type Db = { list: (name: string, query?: object) => Promise<any[]>; insert: (nam
 function db() { const host = window as unknown as { db?: Db; organizationServicesBridge?: boolean }; if (!host.db || !host.organizationServicesBridge) throw new Error("ثبت درخواست در این نمایش در دسترس نیست؛ لینک منتشرشدهٔ SaaS را باز کنید."); return host.db; }
 const labels: Record<string, string> = { pending: "در انتظار تأیید مدیر", approved: "تأیید شد؛ در حال انجام", delivered: "خدمات آماده است", rejected: "درخواست تأیید نشد", expired: "مهلت بررسی به پایان رسید" };
 
-export { OrganizationRequestForm, OrganizationRequestNotifications };
+export function OrganizationRequestForm({ categoryId, organizationId }: { categoryId: string; organizationId: string }) {
   const category = ORGANIZATION_CATEGORIES.find((item) => item.id === categoryId);
   const [services, setServices] = useState<string[]>([]);
   const [name, setName] = useState(""); const [contact, setContact] = useState("");
@@ -88,7 +88,7 @@ export function OrganizationRequestNotifications() {
   </>;
 }
 
-function RequestDetails({ row = {} }:{row:Request}) {
+function RequestDetails({ row = {} as Request }:{row:Request}) {
   const [messages,setMessages]=useState<Message[]>([]);const [message,setMessage]=useState("");const [note,setNote]=useState("");const [file,setFile]=useState<File|null>(null);const [rating,setRating]=useState(5);const [support,setSupport]=useState(false);const [busy,setBusy]=useState(false);const [error,setError]=useState("");const [expanded,setExpanded]=useState(false);
   useEffect(()=>{if(!expanded)return;let cancelled=false;const load=async()=>{try{const rows=await db().list("organization_messages",{requestId:row.id});if(!cancelled)setMessages(rows);}catch{if(!cancelled)setError("دریافت گفتگو انجام نشد.");}};void load();const timer=window.setInterval(()=>{if(!document.hidden)void load();},8000);return()=>{cancelled=true;window.clearInterval(timer);};},[row.id,expanded]);
   const act=async(patch:object)=>{if(busy)return;setBusy(true);setError("");try{await db().update("organization_requests",row.id,patch);setMessage("");setFile(null);window.dispatchEvent(new Event("organization-requests-changed"));if(expanded)setMessages(await db().list("organization_messages",{requestId:row.id}));}catch(err){setError(err instanceof Error?err.message:"ذخیره انجام نشد.");}finally{setBusy(false);}};
