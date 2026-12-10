@@ -120,7 +120,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, onSuccess
           ) : (
             <>
               {error && (
-                <div className="bg-[#FFF7E3] border border-[#FFF7E3] text-[#05102D] px-4 py-3 rounded-xl text-xs font-medium">
+                <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-xl text-xs font-medium">
                   {error}
                 </div>
               )}
@@ -129,7 +129,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, onSuccess
                 <form onSubmit={handleLoginSubmit} className="space-y-4">
                   <div>
                     <label className="block text-xs font-bold text-[#05102D] mb-1.5">
-                      نام و نام خانوادگی <span className="text-[#CDB178]">*</span>
+                      نام و نام خانوادگی <span className="text-red-500">*</span>
                     </label>
                     <div className="relative">
                       <User className="absolute right-3.5 top-3.5 w-5 h-5 text-slate-400" />
@@ -179,7 +179,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, onSuccess
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div>
                         <label className="block text-xs font-bold text-[#05102D] mb-1">
-                          نام و نام خانوادگی <span className="text-[#CDB178]">*</span>
+                          نام و نام خانوادگی <span className="text-red-500">*</span>
                         </label>
                         <input
                           type="text"
@@ -193,7 +193,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, onSuccess
 
                       <div>
                         <label className="block text-xs font-bold text-[#05102D] mb-1">
-                          سن <span className="text-[#CDB178]">*</span>
+                          سن <span className="text-red-500">*</span>
                         </label>
                         <input
                           type="number"
@@ -210,7 +210,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, onSuccess
 
                     <div>
                       <label className="block text-xs font-bold text-[#05102D] mb-1">
-                        شماره تماس <span className="text-[#CDB178]">*</span>
+                        شماره تماس <span className="text-red-500">*</span>
                       </label>
                       <input
                         type="tel"
