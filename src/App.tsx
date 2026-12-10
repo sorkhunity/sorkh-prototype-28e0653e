@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Footer } from "./components/Footer";
+import OrganizationServices from './components/OrganizationServices';
 import { AuthModal } from "./components/AuthModal";
 import { OrganizationRequestPanel } from "./components/OrganizationRequestPanel";
 import { PERSONAS, COURSES, SALES_TOOLS, PRICING_PLANS, INITIAL_TASKS } from './data/mockData';

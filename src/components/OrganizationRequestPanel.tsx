@@ -10,8 +10,44 @@ type Db = { list: (name: string, query?: object) => Promise<any[]>; insert: (nam
 function db() { const host = window as unknown as { db?: Db; organizationServicesBridge?: boolean }; if (!host.db || !host.organizationServicesBridge) throw new Error("ثبت درخواست در این نمایش در دسترس نیست؛ لینک منتشرشدهٔ SaaS را باز کنید."); return host.db; }
 const labels: Record<string, string> = { pending: "در انتظار تأیید مدیر", approved: "تأیید شد؛ در حال انجام", delivered: "خدمات آماده است", rejected: "درخواست تأیید نشد", expired: "مهلت بررسی به پایان رسید" };
 
-export function OrganizationRequestPanel({ onClose }: { onClose: () => void }) {
-  return null;
+export { OrganizationRequestForm, OrganizationRequestNotifications };
+  const category = ORGANIZATION_CATEGORIES.find((item) => item.id === categoryId);
+  const [services, setServices] = useState<string[]>([]);
+  const [name, setName] = useState(""); const [contact, setContact] = useState("");
+  const [role,setRole]=useState(""); const [email,setEmail]=useState(""); const [needs,setNeeds]=useState<Record<string,string>>({});
+  const [packages,setPackages]=useState<Package[]>([]); const [packageId,setPackageId]=useState("");
+  useEffect(()=>{ let cancelled=false; void (async()=>{try{const rows=await db().list("organization_packages");if(!cancelled)setPackages(rows);}catch{}})();return()=>{cancelled=true;};},[]);
+  const [busy, setBusy] = useState(false); const [error, setError] = useState("");
+  const [submitted, setSubmitted] = useState<Request | null>(null); const key = useRef("");
+  useEffect(() => { setServices([]); setNeeds({}); setPackageId(""); setSubmitted(null); setError(""); key.current = ""; }, [categoryId, organizationId]);
+  if (!category) return null;
+  const submit = async () => {
+    if (busy) return;
+    setBusy(true); setError("");
+    try {
+      if (!key.current) key.current = crypto.randomUUID();
+      const result = await db().insert("organization_requests", { clientKey: key.current, categoryId, organizationId, services, requesterName: name, contact, representativeRole:role, workEmail:email, needs, packageId, notificationConsent:{email:false,sms:false} });
+      setSubmitted(result);
+      window.dispatchEvent(new Event("organization-requests-changed"));
+    } catch (err) { setError(err instanceof Error ? err.message : "ثبت درخواست انجام نشد؛ دوباره تلاش کنید."); }
+    finally { setBusy(false); }
+  };
+  return <section className="mt-6 border-t border-border pt-5" aria-label="درخواست خدمات سازمانی">
+    <style>{".organization-services-dialog input,.organization-services-dialog textarea,.organization-services-dialog select{color:var(--foreground);background:var(--background)}.organization-services-dialog{width:min(940px,calc(100vw - 2rem));max-width:calc(100vw - 2rem)}.organization-services-dialog .organization-request-submit{background:var(--primary);color:var(--primary-foreground)}"}</style>
+    <h4 className="font-semibold">انتخاب خدمات و امکانات</h4>
+    {submitted ? <div role="status" className="mt-4 space-y-2"><p className="font-semibold">{labels[submitted.status] || submitted.status}</p><p className="text-sm leading-6">درخواست ذخیره شد؛ نتیجه و لینک تحویل را در «درخواست‌های من» می‌بینید.</p><p className="text-xs break-all">کد پیگیری: {submitted.id}</p></div> : <form className="mt-4 space-y-4" onSubmit={(event) => { event.preventDefault(); void submit(); }}>
+      {packages.length ? <fieldset className="space-y-3"><legend className="mb-2 text-sm">بستهٔ خدمات</legend><label className="flex items-center gap-2 text-sm"><input type="radio" name="organization-package" checked={!packageId} onChange={()=>setPackageId("")}/>پیشنهاد اختصاصی پس از نیازسنجی</label>{packages.map(item=><label key={item.id} className="block space-y-1 border-b border-border pb-3 text-sm"><span className="flex items-center gap-2"><input type="radio" name="organization-package" checked={packageId===item.id} onChange={()=>setPackageId(item.id)}/>{item.name}</span><p>{item.scope}</p><p>{(item.price ?? 0).toLocaleString("fa")} {item.currency} · {item.days} روز</p><p>پشتیبانی: {item.support}</p></label>)}</fieldset>:<p className="text-xs leading-6">قیمت و زمان پس از نیازسنجی برای تأیید شما ارسال می‌شود؛ پیش از توافق، اجرا شروع نمی‌شود.</p>}
+      <fieldset className="space-y-3"><legend className="mb-2 text-sm">خدمات مورد نیاز</legend>{category.services.map((service) => <label key={service} className="flex items-start gap-2 text-sm leading-6"><input type="checkbox" checked={services.includes(service)} onChange={(event) => setServices((previous) => event.target.checked ? [...previous, service] : previous.filter((item) => item !== service))} className="mt-1 size-4 shrink-0" />{service}</label>)}</fieldset>
+      <label className="block text-sm">نام درخواست‌کننده<input required minLength={2} maxLength={120} value={name} onChange={(event) => setName(event.target.value)} className="mt-2 h-11 w-full rounded-lg border border-input bg-background px-3" /></label>
+      <label className="block text-sm">سمت شما در سازمان<input required minLength={2} maxLength={120} value={role} onChange={e=>setRole(e.target.value)} className="mt-2 h-11 w-full rounded-lg border border-input bg-background px-3"/></label>
+      <label className="block text-sm">ایمیل کاری<input required type="email" dir="ltr" maxLength={200} value={email} onChange={e=>setEmail(e.target.value)} className="mt-2 h-11 w-full rounded-lg border border-input bg-background px-3"/></label>
+      {needsQuestions(categoryId).map(question=><label key={question} className="block text-sm">{question}<textarea required maxLength={500} value={needs[question]??""} onChange={e=>setNeeds(values=>({...values,[question]:e.target.value}))} className="mt-2 w-full rounded-lg border border-input bg-background p-3"/></label>)}
+      <label className="block text-sm">ایمیل یا شمارهٔ تماس<input required minLength={3} maxLength={200} value={contact} onChange={(event) => setContact(event.target.value)} className="mt-2 h-11 w-full rounded-lg border border-input bg-background px-3" /></label>
+      <p className="text-xs leading-6 text-muted-foreground">نمایندگی شما باید توسط صاحب SaaS بررسی شود؛ انتخاب سازمان به معنی تأیید هویت یا اتصال به سامانهٔ آن نیست. مهلت بررسی و سپس تحویل، هر مرحله ۳۰ روز است.</p>
+      {error && <p role="alert" className="text-sm leading-6">{error}</p>}
+      <button type="submit" disabled={busy || !services.length} className="organization-request-submit inline-flex min-h-11 items-center rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground disabled:opacity-50">{busy ? "در حال ثبت…" : "تأیید و ارسال به مدیر"}</button>
+    </form>}
+  </section>;
 }
 
 export function OrganizationRequestNotifications() {
