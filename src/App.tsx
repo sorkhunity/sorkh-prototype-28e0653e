@@ -941,6 +941,12 @@ function SettingsTasks({ activePersona = {} }: { activePersona: Persona }) {
 // --- Main App Component ---
 export default function App() {
   const personas = PERSONAS;
+  const [currentTab, setCurrentTab] = useState<string>('landing');
+  const [activePersona, setActivePersona] = useState<Persona>(PERSONAS[0]);
+  const [courses, setCourses] = useState<Course[]>(COURSES);
+  const [tasks, setTasks] = useState<TaskItem[]>(INITIAL_TASKS);
+  const [authModalOpen, setAuthModalOpen] = useState<boolean>(false);
+  const [authMode, setAuthMode] = useState<'login' | 'register'>('login');
 
   // Check URL hash for routing sync
   useEffect(() => {

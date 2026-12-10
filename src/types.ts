@@ -15,7 +15,7 @@ export interface Persona {
   id: string;
   name: string;
   title: string;
-  level: string;
+  level: 'beginner' | 'intermediate' | 'advanced';
   goal: string;
   challenge: string;
   avatar: string;
@@ -28,7 +28,7 @@ export interface Course {
   title: string;
   durationMinutes: number;
   instructor: string;
-  category: string;
+  category: 'direct_sales' | 'marketing' | 'strategy' | 'digital_marketing' | 'soft_skills';
   description: string;
   completed: boolean;
   videoUrl?: string;
@@ -61,8 +61,16 @@ export interface TaskItem {
   assignedPersona: string;
 }
 
-export interface OrganizationService {
-  id: string;
-  title: string;
-  description: string;
-}
+export const LEVEL_LABELS: Record<string, string> = {
+  beginner: 'مبتدی (سطح ۱)',
+  intermediate: 'متوسط (سطح ۲)',
+  advanced: 'پیشرفته (سطح ۳)',
+};
+
+export const CATEGORY_LABELS: Record<string, string> = {
+  direct_sales: 'فروش مستقیم',
+  marketing: 'مارکتینگ',
+  strategy: 'استراتژی',
+  digital_marketing: 'دیجیتال مارکتینگ',
+  soft_skills: 'مهارت‌های نرم',
+};
