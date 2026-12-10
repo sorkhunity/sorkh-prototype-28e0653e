@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Persona } from '../types';
-import { Sparkles, ArrowLeft, CheckCircle2, Award, PlayCircle, ShieldCheck, Users, Target, TrendingUp } from 'lucide-react';
+import { Sparkles, ArrowLeft, Target } from 'lucide-react';
 
 interface LandingPageProps {
   activePersona: Persona;
@@ -9,12 +9,9 @@ interface LandingPageProps {
   allPersonas: Persona[];
 }
 
-export const LandingPage: React.FC<LandingPageProps> = ({ activePersona = {}, setActivePersona, onNavigate, allPersonas = [] }) => {
-  // Quiz state
-  const [quizStarted, setQuizStarted] = useState(false);
-  const [currentQuestion, setCurrentQuestion] = useState(0);
-  const [answers, setAnswers] = useState<number[]>([]);
+export default function LandingPage({ activePersona, setActivePersona, onNavigate, allPersonas = [] }: LandingPageProps) {
   const [quizResult, setQuizResult] = useState<string | null>(null);
+  const [currentQuestion] = useState(0);
 
   const quizQuestions = [
     {
@@ -25,25 +22,18 @@ export const LandingPage: React.FC<LandingPageProps> = ({ activePersona = {}, se
         { text: 'ساختارشکنی تیم فروش و مقیاس‌پذیری درآمد', personaMatch: 'kamran' },
       ],
     },
-    {
-      question: 'در حال حاضر میزان تسلط شما روی اسکریپت‌های مذاکره و متقاعدسازی چقدر است؟',
-      options: [
-        { text: 'خیلی کم؛ نمی‌دانم چطور شروع کنم', personaMatch: 'sara' },
-        { text: 'متوسط؛ گاهی می‌فروشم ولی ثبات ندارم', personaMatch: 'arash' },
-        { text: 'بالا؛ اما نیازمند بهینه‌سازی و تفویض اختیار هستم', personaMatch: 'kamran' },
-      ],
-    },
   ];
 
   const handleAnswer = (personaMatch: string) => {
-    const matchedP = allPersonas.find(p => p.id === personaMatch) || allPersonas[0];
-    setActivePersona?.(matchedP);
-    setQuizResult(matchedP.name);
+    const matchedP = allPersonas?.find(p => p.id === personaMatch) || allPersonas?.[0];
+    if (matchedP) {
+      setActivePersona?.(matchedP);
+      setQuizResult(matchedP.name);
+    }
   };
 
   return (
     <div className="min-h-screen bg-[#F1F5F9] text-[#1E293B]" dir="rtl">
-      
       {/* Hero Section */}
       <section className="relative bg-[#1E293B] text-white py-20 px-4 sm:px-6 lg:px-8 overflow-hidden">
         <div className="absolute inset-0 opacity-20 bg-cover bg-center" style={{ backgroundImage: `url('/__l5e/assets-v1/459d47c5-f16d-4fab-a010-5ab0d6e5f8eb/prototype-education.jpg')` }} />
@@ -51,7 +41,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ activePersona = {}, se
         
         <div className="max-w-7xl mx-auto relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           <div className="space-y-6">
-            <div className="inline-flex items-center space-x-2 space-x-reverse bg-[#0EA5E9]/20 border border-[#0EA5E9] text-[#1E293B] px-3.5 py-1.5 rounded-full text-xs font-bold">
+            <div className="inline-flex items-center space-x-2 space-x-reverse bg-[#0EA5E9]/20 border border-[#0EA5E9] text-white px-3.5 py-1.5 rounded-full text-xs font-bold">
               <Sparkles className="w-4 h-4 ml-1.5" />
               <span>پلتفرم تخصصی آموزش فروش و مارکتینگ</span>
             </div>
@@ -70,7 +60,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ activePersona = {}, se
                   const quizEl = document.getElementById('quiz-section');
                   quizEl?.scrollIntoView({ behavior: 'smooth' });
                 }}
-                className="bg-[#0EA5E9] hover:bg-[#0EA5E9]/90 text-[#1E293B] font-bold px-8 py-4 rounded-xl shadow-lg shadow-[#0EA5E9]/40 transition flex items-center space-x-2 space-x-reverse"
+                className="bg-[#0EA5E9] hover:bg-[#0EA5E9]/90 text-[#1E293B] font-bold px-8 py-4 rounded-xl shadow-lg transition flex items-center space-x-2 space-x-reverse"
               >
                 <span>شروع آزمون تعیین سطح هوشمند</span>
                 <ArrowLeft className="w-5 h-5 mr-2" />
@@ -104,31 +94,31 @@ export const LandingPage: React.FC<LandingPageProps> = ({ activePersona = {}, se
             <div className="bg-[#1E293B]/80 backdrop-blur border border-[#0EA5E9]/30 rounded-3xl p-6 shadow-2xl">
               <div className="flex items-center justify-between pb-4 border-b border-white/10 mb-6">
                 <div className="flex items-center space-x-3 space-x-reverse">
-                  <img src={activePersona.avatar} alt={activePersona.name} className="w-12 h-12 rounded-full object-cover border-2 border-[#0EA5E9]" />
+                  <img src={activePersona?.avatar} alt={activePersona?.name} className="w-12 h-12 rounded-full object-cover border-2 border-[#0EA5E9]" />
                   <div>
-                    <h3 className="font-bold text-white text-base">{activePersona.name}</h3>
-                    <p className="text-xs text-[#0EA5E9]">{activePersona.title}</p>
+                    <h3 className="font-bold text-white text-base">{activePersona?.name}</h3>
+                    <p className="text-xs text-[#0EA5E9]">{activePersona?.title}</p>
                   </div>
                 </div>
-                <span className="bg-[#0EA5E9]/20 text-[#1E293B] text-xs px-3 py-1 rounded-full font-semibold">
-                  {activePersona.level}
+                <span className="bg-[#0EA5E9]/20 text-[#0EA5E9] text-xs px-3 py-1 rounded-full font-semibold">
+                  {activePersona?.level}
                 </span>
               </div>
 
               <div className="space-y-4">
                 <div className="bg-black/30 p-4 rounded-xl">
                   <span className="text-xs text-[#0EA5E9] font-bold block mb-1">هدف اصلی:</span>
-                  <p className="text-sm text-white">{activePersona.goal}</p>
+                  <p className="text-sm text-white">{activePersona?.goal}</p>
                 </div>
                 <div className="bg-black/30 p-4 rounded-xl">
                   <span className="text-xs text-[#0EA5E9] font-bold block mb-1">چالش کلیدی:</span>
-                  <p className="text-sm text-white">{activePersona.challenge}</p>
+                  <p className="text-sm text-white">{activePersona?.challenge}</p>
                 </div>
                 <button
                   onClick={() => onNavigate?.('dashboard')}
                   className="w-full bg-[#0EA5E9] hover:bg-[#0EA5E9]/90 text-[#1E293B] font-bold py-3 rounded-xl transition text-center block"
                 >
-                  مشاهده مسیر اختصاصی {activePersona.name}
+                  مشاهده مسیر اختصاصی {activePersona?.name}
                 </button>
               </div>
             </div>
@@ -170,7 +160,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ activePersona = {}, se
             </div>
           ) : (
             <div className="text-center space-y-6 py-6 bg-[#F1F5F9]/50 rounded-2xl border border-[#F1F5F9] p-8">
-              <div className="w-16 h-16 bg-[#0EA5E9] text-[#1E293B] rounded-full flex items-center justify-center mx-auto text-2xl font-bold shadow-lg shadow-[#0EA5E9]/30">
+              <div className="w-16 h-16 bg-[#0EA5E9] text-[#1E293B] rounded-full flex items-center justify-center mx-auto text-2xl font-bold shadow-lg">
                 ✓
               </div>
               <h3 className="text-2xl font-black text-[#1E293B]">پیشنهاد هوشمند برای شما: {quizResult}</h3>
@@ -204,12 +194,12 @@ export const LandingPage: React.FC<LandingPageProps> = ({ activePersona = {}, se
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {allPersonas.map((p) => (
+          {allPersonas?.map((p) => (
             <div 
               key={p.id}
               onClick={() => setActivePersona?.(p)}
               className={`bg-white rounded-3xl p-6 shadow-lg border-2 transition cursor-pointer flex flex-col justify-between ${
-                activePersona.id === p.id ? 'border-[#0EA5E9] ring-4 ring-[#0EA5E9]/10' : 'border-slate-200 hover:border-[#0EA5E9]/50'
+                activePersona?.id === p.id ? 'border-[#0EA5E9] ring-4 ring-[#0EA5E9]/10' : 'border-slate-200 hover:border-[#0EA5E9]/50'
               }`}
             >
               <div>
@@ -217,7 +207,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ activePersona = {}, se
                   <img src={p.avatar} alt={p.name} className="w-16 h-16 rounded-2xl object-cover border-2 border-[#0EA5E9]" />
                   <div>
                     <h3 className="text-xl font-bold text-[#1E293B]">{p.name}</h3>
-                    <span className="text-xs bg-[#0EA5E9]/10 text-[#1E293B] px-2.5 py-1 rounded-full font-bold">{p.title}</span>
+                    <span className="text-xs bg-[#0EA5E9]/10 text-[#0EA5E9] px-2.5 py-1 rounded-full font-bold">{p.title}</span>
                   </div>
                 </div>
 
@@ -240,8 +230,8 @@ export const LandingPage: React.FC<LandingPageProps> = ({ activePersona = {}, se
                   onNavigate?.('dashboard');
                 }}
                 className={`w-full py-3 rounded-xl font-bold text-sm transition ${
-                  activePersona.id === p.id
-                    ? 'bg-[#0EA5E9] text-[#1E293B] shadow-md shadow-[#0EA5E9]/30'
+                  activePersona?.id === p.id
+                    ? 'bg-[#0EA5E9] text-[#1E293B] shadow-md'
                     : 'bg-slate-100 text-[#1E293B] hover:bg-[#0EA5E9] hover:text-white'
                 }`}
               >
@@ -262,7 +252,8 @@ export const LandingPage: React.FC<LandingPageProps> = ({ activePersona = {}, se
           <p className="text-xs text-slate-400">تمامی حقوق محفوظ است © ۱۴۰۳ | توسعه یافته با استاندارد واکنش‌گرا و RTL.</p>
         </div>
       </footer>
-
     </div>
   );
-};
+}
+
+export { LandingPage };
