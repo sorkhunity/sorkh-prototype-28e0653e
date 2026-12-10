@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import OrganizationServices from './components/OrganizationServices';
 import { AuthModal } from "./components/AuthModal";
-import { OrganizationRequestPanel } from "./components/OrganizationRequestPanel";
 import { PERSONAS, COURSES, SALES_TOOLS, PRICING_PLANS, INITIAL_TASKS } from './data/mockData';
 import { Persona, Course, SalesTool, PricingPlan, TaskItem } from './types';
 import { LandingPage } from './pages/LandingPage';
@@ -40,9 +39,10 @@ interface NavbarProps {
   activePersona: Persona;
   setActivePersona: (p: Persona) => void;
   onOpenAssessment: () => void;
+  onOpenAuth: () => void;
 }
 
-function Navbar({ currentTab, setCurrentTab, activePersona = {}, setActivePersona, onOpenAssessment }: NavbarProps) {
+function Navbar({ currentTab, setCurrentTab, activePersona = {}, setActivePersona, onOpenAssessment, onOpenAuth }: NavbarProps) {
   const [personaDropdownOpen, setPersonaDropdownOpen] = useState(false);
 
   const navItems = [
@@ -102,7 +102,8 @@ function Navbar({ currentTab, setCurrentTab, activePersona = {}, setActivePerson
         {/* Login / Signup CTA Button */}
         <div className="flex items-center gap-3">
           <button
-            onClick={() => setCurrentTab('landing')}
+            type="button"
+            onClick={() => onOpenAuth?.()}
             className="flex items-center gap-2 rounded-xl bg-[#CDB178] hover:bg-[#CDB178]/90 px-4 py-2.5 text-xs font-bold text-[#05102D] shadow-md transition"
           >
             <Sparkles className="h-4 w-4" />
@@ -139,8 +140,7 @@ function Navbar({ currentTab, setCurrentTab, activePersona = {}, setActivePerson
           );
         })}
       </div>
-    <OrganizationServices business={"پلتفرم آموزش و توسعه کسب‌وکار در حوزه فر"} />
-</header>
+    </header>
   );
 }
 
@@ -967,6 +967,10 @@ export default function App() {
     return () => window.removeEventListener('hashchange', handleHashChange);
   }, []);
 
+  const handleToggleTask = (id: string) => {
+    setTasks((prev) => prev.map((task) => (task.id === id ? { ...task, status: task.status === 'completed' ? 'pending' : 'completed' } : task)));
+  };
+
   const changeTab = (tab: string) => {
     setCurrentTab?.(tab);
     window.location.hash = `#/${tab}`;
@@ -982,6 +986,13 @@ export default function App() {
         activePersona={activePersona}
         setActivePersona={setActivePersona}
         onOpenAssessment={() => changeTab('landing')}
+        onOpenAuth={() => setAuthModalOpen(true)}
+      />
+
+      <AuthModal
+        isOpen={authModalOpen}
+        onClose={() => setAuthModalOpen(false)}
+        onSuccess={() => setAuthModalOpen(false)}
       />
 
       {/* View Router */}
@@ -1030,6 +1041,9 @@ export default function App() {
             <button onClick={() => changeTab('dashboard')} className="hover:text-white">داشبورد</button>
             <button onClick={() => changeTab('toolkit')} className="hover:text-white">جعبه‌ابزار</button>
             <button onClick={() => changeTab('pricing')} className="hover:text-white">تعرفه‌ها</button>
+          </div>
+          <div className="flex flex-wrap items-center gap-3 text-[#FFF7E3]">
+            <OrganizationServices business={"پلتفرم آموزش و توسعه کسب‌وکار در حوزه فروش و مارکتینگ"} />
           </div>
         </div>
       </footer>
